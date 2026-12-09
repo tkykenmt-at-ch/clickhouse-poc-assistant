@@ -1,14 +1,25 @@
 # Pricing snapshot
 
-Copied on 2026-11-26 from https://clickhouse.com/pricing.md by `scripts/fetch-pricing.sh`. Rates change; state this date with every figure taken from here and point to https://clickhouse.com/pricing for a current one.
+Copied on 2026-12-09 from https://clickhouse.com/pricing.md by `scripts/fetch-pricing.sh`. Rates change; state this date with every figure taken from here and point to https://clickhouse.com/pricing for a current one.
 
 
 
 > Usage-based pricing: pay only for the compute and storage you use, scaled separately and down to zero when idle. Start free with $300 in credits for 30 days. Source of truth: https://clickhouse.com/pricing
 
 ## Get started for free
-- ClickHouse Cloud: $300 in credits over 30 days — https://console.clickhouse.cloud/signUp
-- Open source (free forever): `curl https://clickhouse.com/ | sh`
+
+To provision ClickHouse Cloud ($300 in credits over 30 days) or run ClickHouse locally, use `clickhousectl`:
+
+```bash
+curl -fsSL https://clickhouse.com/cli | sh
+clickhousectl cloud auth signup
+clickhousectl cloud auth login --api-key <key> --api-secret <secret>
+clickhousectl cloud clickhouse create --name my-service --region us-east-2 --dotenv
+clickhousectl cloud postgres create --name my-pg --region us-east-2 --size r6gd.medium
+```
+
+- Local open source (free forever): `clickhousectl local clickhouse start` (or single binary: `curl https://clickhouse.com/ | sh`)
+- Agent setup: https://clickhouse.com/SKILL.md · Authentication: https://clickhouse.com/auth.md · Web sign-up: https://console.clickhouse.cloud/signUp
 
 The trial ends after 30 days or once the credits are consumed, whichever comes first; the account then converts to pay-as-you-go.
 
